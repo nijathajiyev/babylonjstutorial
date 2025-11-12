@@ -1,6 +1,6 @@
 import React, { useRef, useEffect } from "react";
 import * as BABYLON from "@babylonjs/core";
-import "@babylonjs/loaders"; // əgər future modellər yükləyəcəksənsə
+import "@babylonjs/loaders";
 
 const BabylonScene: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -17,7 +17,6 @@ const BabylonScene: React.FC = () => {
     const scene = new BABYLON.Scene(engine);
     sceneRef.current = scene;
 
-    // Camera
     const camera = new BABYLON.ArcRotateCamera(
       "camera",
       Math.PI / 2,
@@ -46,7 +45,6 @@ const BabylonScene: React.FC = () => {
     groundMat.diffuseColor = new BABYLON.Color3(0.4, 0.6, 0.4);
     ground.material = groundMat;
 
-    // Sphere (player / object)
     const sphere = BABYLON.MeshBuilder.CreateSphere(
       "ball",
       { diameter: 1 },
@@ -76,12 +74,10 @@ const BabylonScene: React.FC = () => {
       }
     });
 
-    // Render loop
     engine.runRenderLoop(() => {
       scene.render();
     });
 
-    // Resize
     const onResize = () => engine.resize();
     window.addEventListener("resize", onResize);
 
